@@ -35,24 +35,24 @@ def analyze_agents():
 
 
 
-if __name__ == "__main__":
-    summary = get_summary()
-    categories = analyze_categories()
-    agents = analyze_agents()
+#main function
+summary = get_summary()
+categories = analyze_categories()
+agents = analyze_agents()
     
-    # Print summary
-    print(f"Total Tickets: {summary['total_tickets']}")
-    print(f"Average Resolution: {summary['avg_resolution']} hours")
-    print(f"Average Satisfaction: {summary['avg_satisfaction']}/5\n")
+# Print summary
+print(f"Total Tickets: {summary['total_tickets']}")
+print(f"Average Resolution: {summary['avg_resolution']} hours")
+print(f"Average Satisfaction: {summary['avg_satisfaction']}/5\n")
     
-    # Print categories
-    print("Categories:")
-    for i in categories:
-        print(f"{i['category']}: {i['tickets']} tickets, "
-              f"{i['avg_resolution']}h avg, {i['avg_satisfaction']}/5")
+# Print categories
+print("Categories:")
+for i in categories:
+    print(f"{i['category']}: {i['tickets']} tickets, "
+            f"{i['avg_resolution']}h avg, {i['avg_satisfaction']}/5")
     
-    # Print agents
-    print("\nAgents:")
-    for j in agents:
-        print(f"{j['agent']}: {j['tickets']} tickets, "
-              f"{j['avg_resolution']}h avg, {j['avg_satisfaction']}/5")
+# Print agents
+print("\nAgents:")
+for j in agents:
+    print(f"{j['agent']}: {j['tickets']} tickets, "
+            f"{j['avg_resolution']}h avg, {j['avg_satisfaction']}/5")
