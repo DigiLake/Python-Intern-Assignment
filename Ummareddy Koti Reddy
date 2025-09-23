@@ -1,0 +1,58 @@
+import pandas as pd
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import getSampleStyleSheet
+
+df = pd.read_csv("tickets.csv")
+
+def get_summary():
+    return {
+        "Total Tickets": len(df),
+        "Average Resolution": round(df["resolution_hours"].mean(), 1),
+        "Average Satisfaction": round(df["satisfaction"].mean(), 1)
+    }
+
+def analyze_categories():
+    categories = {}
+    for cat, group in df.groupby("category"):
+        categories[cat] = {
+            "Tickets": len(group),
+            "Avg Resolution": round(group["resolution_hours"].mean(), 1),
+            "Avg Satisfaction": round(group["satisfaction"].mean(), 1)
+        }
+    return categories
+
+def analyze_agents():
+    agents = {}
+    for agent, group in df.groupby("agent"):
+        agents[agent] = {
+            "Tickets": len(group),
+            "Avg Resolution": round(group["resolution_hours"].mean(), 1),
+            "Avg Satisfaction": round(group["satisfaction"].mean(), 1)
+        }
+    return agents
+
+if __name__ == "__main__":
+    summary = get_summary()
+    categories = analyze_categories()
+    agents = analyze_agents()
+
+    doc = SimpleDocTemplate("report.pdf", pagesize=A4)
+    styles = getSampleStyleSheet()
+    content = []
+
+    content.append(Paragraph(f"Total Tickets: {summary['Total Tickets']}", styles["Normal"]))
+    content.append(Paragraph(f"Average Resolution: {summary['Average Resolution']} hours", styles["Normal"]))
+    content.append(Paragraph(f"Average Satisfaction: {summary['Average Satisfaction']}/5", styles["Normal"]))
+    content.append(Spacer(1, 14))
+
+    content.append(Paragraph("Categories:", styles["Normal"]))
+    for cat, stats in categories.items():
+        content.append(Paragraph(f"{cat}: {stats['Tickets']} tickets, {stats['Avg Resolution']}h avg, {stats['Avg Satisfaction']}/5", styles["Normal"]))
+    content.append(Spacer(1, 14))
+
+    content.append(Paragraph("Agents:", styles["Normal"]))
+    for agent, stats in agents.items():
+        content.append(Paragraph(f"{agent}: {stats['Tickets']} tickets, {stats['Avg Resolution']}h avg, {stats['Avg Satisfaction']}/5", styles["Normal"]))
+
+    doc.build(content)
